@@ -164,6 +164,15 @@ var fingerprint = {
           .attr("class", "doc")
           .attr("id",data);
 
+        // Single outline rect appended last so it renders above every bar, used
+        // to draw the hover border without reordering elements under the pointer:
+        // DOM moves of the node under the cursor break boundary events in Chrome
+        // >= 144 and leave bars stuck in the hover state.
+        // See https://issues.chromium.org/issues/478779832
+        var hoverOutline = svg.append("rect")
+          .attr("class", "hover-outline")
+          .style("display", "none");
+
         // Draw topic bars
         doc.selectAll("rect")
           .data(function (d) { return d.topicMap; })
@@ -183,11 +192,21 @@ var fingerprint = {
             }).join(", ") + ", ...";
           })
           .on("mouseover", function (d) {
-            // SVG element z-index determined by render order, not style sheet
-            // so element must be reappended to the end on hover so border 
-            // is not occluded
-            var parent = $(this).parent();
-            $(this).detach().appendTo(parent);
+            // SVG z-index follows render order, so a hovered border would be
+            // occluded by later siblings. Reordering this element to the front
+            // breaks boundary events in Chrome >= 144 and leaves bars stuck in
+            // the hover state (https://issues.chromium.org/issues/478779832),
+            // so mirror its box into an always-on-top outline instead.
+            var bbox = this.getBBox();
+            hoverOutline
+              .attr("x", bbox.x)
+              .attr("y", bbox.y)
+              .attr("width", bbox.width)
+              .attr("height", bbox.height)
+              .style("display", null);
+          })
+          .on("mouseout", function (d) {
+            hoverOutline.style("display", "none");
           })
           .on("click", function (d) { window.location = full_explorer_url; })
           .style("fill", function (d) { return barColors(colors[k][d.name], d.name, svg); });
@@ -781,6 +800,15 @@ if (url)
 
       var k = d3.keys(topics).length;
 
+      // Single outline rect appended last so it renders above every bar, used
+      // to draw the hover border without reordering elements under the pointer:
+      // DOM moves of the node under the cursor break boundary events in Chrome
+      // >= 144 and leave bars stuck in the hover state.
+      // See https://issues.chromium.org/issues/478779832
+      var hoverOutline = svg.append("rect")
+        .attr("class", "hover-outline")
+        .style("display", "none");
+
       // Draw topic bars
       doc.selectAll("rect")
         .data(function (d) { return d.topicMap; })
@@ -791,18 +819,26 @@ if (url)
         .attr("width", function (d) { return x(d.x1) - x(d.x0); })
         .attr("class", function (d) { return "top_" + d.name; })
         .on("mouseover", function (d) {
-          // SVG element z-index determined by render order, not style sheet
-          // so element must be reappended to the end on hover so border 
-          // is not occluded
-          var parent = $(this).parent();
-          $(this).detach().appendTo(parent);
-          $(".docLabel", parent).detach().appendTo(parent);
-          $(".docLabel", parent).addClass("hover");
+          // SVG z-index follows render order, so a hovered border would be
+          // occluded by later siblings. Reordering this element to the front
+          // breaks boundary events in Chrome >= 144 and leaves bars stuck in
+          // the hover state (https://issues.chromium.org/issues/478779832),
+          // so mirror its box into an always-on-top outline instead.
+          var bbox = this.getBBox();
+          var t = d3.transform(this.parentNode.getAttribute("transform") || "translate(0,0)").translate;
+          hoverOutline
+            .attr("x", bbox.x + t[0])
+            .attr("y", bbox.y + t[1])
+            .attr("width", bbox.width)
+            .attr("height", bbox.height)
+            .style("display", null);
+          $(".docLabel", this.parentNode).addClass("hover");
           $('.legend rect').not('.top_' + d.name).tooltip('hide');
           $(".top_" + d.name).addClass('hover');
           $('.legend rect.top_' + d.name).tooltip('show');
         })
         .on("mouseout", function (d) {
+          hoverOutline.style("display", "none");
           var parent = $(this).parent();
           $(".docLabel", parent).removeClass("hover");
           $(".top_" + d.name).removeClass('hover');

@@ -60,6 +60,15 @@ rect.hover {
   cursor: crosshair;
 }
 
+/* Hover border drawn above all bars (see topicprint.js hoverOutline) */
+.hover-outline {
+  fill: none;
+  stroke: #000;
+  stroke-width: 2;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+
 rect.hover, .legend rect {
   opacity: 0.8;
 }
