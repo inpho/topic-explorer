@@ -10,6 +10,11 @@ This CHANGELOG follows the conventions at [Keep a CHANGELOG](http://keepachangel
 
 ## Unreleased
 
+## [1.0b234] - 2026-12-06
+- Fixed:
+  - Topic bar hover state no longer gets stuck in Chrome 144+. Hovering previously reordered SVG elements under the pointer, which since Chrome 144 breaks mouseout/mouseleave dispatch and left bars highlighted after the cursor had left. The hover border is now drawn with an always-on-top outline rect instead of reordering elements ([crbug.com/478779832](https://issues.chromium.org/issues/478779832)).
+  - Fingerprint modal bars received the same fix, plus a missing mouseout handler to clear the hover border.
+
 ## [1.0b232] - 2025-03-07
 - Added:
   - Added support for Python 3.12
