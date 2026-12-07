@@ -102,8 +102,8 @@ Hostname for the server instance. Set to ``0.0.0.0`` to listen on all names.
 
 **Default:** ``127.0.0.1`` (``localhost``)
 
-Port (``--port``)
--------------------
+Port (``-p``, ``--port``)
+---------------------------
 Port number for the server instance.
 
 **Default:** 8000 
@@ -113,6 +113,14 @@ No browser launch (``--no-browser``)
 --------------------------------------
 By default, ``topicexplorer launch`` will open the server instance in the
 default browser. With ``--no-browser``, only the server daemon will run.
+
+
+Fulltext (``--fulltext``)
+---------------------------
+Serve the raw corpus files so that document contents can be viewed in the
+browser. Raw files are served when this flag is set or when ``fulltext = True``
+is configured in the ``[www]`` section of the configuration file. For PDF
+corpora, the original PDFs are served (see ``topicexplorer init``).
 
 
 Quiet Mode (``-q``)

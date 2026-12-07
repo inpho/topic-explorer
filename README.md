@@ -6,31 +6,43 @@
 
 The InPhO Topic Explorer provides an integrated system for text modeling making it simple to go from a set of documents to an interactive visualization of LDA topic models generated using the [InPhO VSM module](http://github.com/inpho/vsm/). More advanced analysis is made possible by a built-in pipeline to Jupyter (iPython) notebooks. 
 
-Live demos trained on the Stanford Encyclopedia of Philosophy, a selection of books from the HathiTrust Digital Library, and the original LDA training set of Associated Press articles are available at [https://www.hypershelf.org](https://www.hypershelf.org/).
+Live demos trained on the Stanford Encyclopedia of Philosophy, a selection of books from the HathiTrust Digital Library, a collection of Chinese-language texts, and the original LDA training set of Associated Press articles are available at [https://www.hypershelf.org](https://www.hypershelf.org/).
 
 The Hypershelf provides an interactive, document-centered visualization of the topic models. Each document is represented by a multi-colored, horizontal bar representing the overall topic distribution for the document, with different colors representing the topics. The relative lengths of each segment of the bar indicates the weight of the topic in that document. The total width of each row indicates similarity to the focal topic or document, measured by the quantity sim(doc) = 1 – JSD(doc, focus entity), where JSD is the Jensen-Shannon distance between the word probability distributions of each item. Each topic's label and color is arbitrarily assigned, but is consistent across articles in the browser.
 
 Display options include topic normalization, alphabetical sort and topic sort. By normalizing topics, the combined width of each bar expands so that topic weights per document can be compared. By clicking a topic, the documents will reorder acoording to that topic's weight and topic bars will reorder according to the topic weights in the highest weighted document. When a topic is selected, clicking "Top Documents for [Topic]" will take you to a new page showing the most similar documents to that topic's word distribution. The original sort order can be restored with the "Reset Topic Sort" button.
 
 ## Installation
-There are two types of install: Default and Developer. Currently we are debugging the Windows Default installation. Before installing, Mac users should install [XCode from Apple](https://developer.apple.com/xcode/downloads/) and Windows users should install a Python compiler such as [Microsoft Visual C__ Compiler](https://www.microsoft.com/en-us/download/details.aspx?id=44266)
+There are two types of install: Default and Developer. Both use [uv](https://docs.astral.sh/uv/), a fast Python package and environment manager that provisions a suitable Python (3.12+) automatically if you don't have one.
 
-**Note:** If you attempt to install this while connected to the Internet by way of a restricted network (such as eduroam) you may experience difficulty.  Our pypi server requires port 8080 to be accessible, and this is sometimes blocked on public networks.
+**Note:** This package requires Python 3.12 or later (tested with 3.12–3.15). All runtime dependencies are declared in `pyproject.toml` and installed automatically. The most recent build working with Python 2.7 is git tag `1.0b227`.
 
-**Note:** This package is currently tested with Python 3.12. The most recent build working with Python 2.7 is git tag 1.0b227.
-
-### Default Install (Windows users should use Developer Install until further notice)
-1.  Go to the [Anaconda website](http://continuum.io/downloads) and choose the Python 3.7 Distribution. (Windows users: during installation, during "Advanced Options" choose "Add Anaconda to my PATH environment variable" and don't worry about the warning.)
+### Default Install
+1.  [Install uv](https://docs.astral.sh/uv/getting-started/installation/).
 2.  Open a Terminal (Mac and Linux) or PowerShell (Windows).
-3.  Run `pip install --pre topicexplorer`.
+3.  Install the Topic Explorer as an isolated command-line tool:
+
+    ```
+    uv tool install --prerelease=allow topicexplorer
+    ```
     
-    **Note:** `--pre` has *two* `-` characters. When the `1.0` release happens, `--pre` will no longer be necessary.
-4.  Test installation by typing `topicexplorer -h` to print usage instructions.
+    **Note:** `--prerelease=allow` is required while only beta releases are published. When the `1.0` release happens, it will no longer be necessary.
+4.  If `topicexplorer` fails with `ModuleNotFoundError: pkg_resources`, the published release predates this repository's cleanup; install from the repository instead: `uv tool install 'topicexplorer @ git+https://github.com/inpho/topic-explorer.git'`.
+5.  Test installation by typing `topicexplorer -h` to print usage instructions.
+
+Alternatively, if you already manage a Python >= 3.12 environment yourself, run `pip install --pre topicexplorer`. (**Note:** `--pre` has *two* `-` characters.)
 
 ### Developer Install
-1.  [Set up Git](https://help.github.com/articles/set-up-git/)
-2.  Install the [Anaconda Python 3.7 Distribution](https://www.anaconda.com/distribution/#download-section).
-3.  Open a terminal and run `pip install --src . -e git+https://github.com/inpho/topic-explorer#egg=topicexplorer`
+1.  [Set up Git](https://help.github.com/articles/set-up-git/) and [install uv](https://docs.astral.sh/uv/getting-started/installation/).
+2.  Open a terminal, clone the repository, and create an environment (uv downloads Python 3.12 if needed):
+
+    ```
+    git clone https://github.com/inpho/topic-explorer.git
+    cd topic-explorer
+    uv venv --python 3.12
+    uv pip install -e .
+    ```
+3.  Activate the environment (`source .venv/bin/activate`, or `.\.venv\Scripts\Activate.ps1` in PowerShell) — or prefix commands with `uv run`.
 4.  Test installation by typing `topicexplorer -h` to print usage instructions.
 
 ## Usage
@@ -65,46 +77,14 @@ Please report issues on the [issue tracker](http://github.com/inpho/topic-explor
 
 In your report, please include the error message, the command you ran, your operating system, and the output of the command `topicexplorer version`. This will ensure that we can quickly diagnose your issue.
 
-**Note:** When using a developer install `topicexplorer version` will print in the following format: `1.0b39-1-g7c834bf-dirty`.
-* The first part is the most recent release tag. (`1.0b39`)
-* The second part is the number of commits since the tag. (`1`)
+**Note:** When using a developer install `topicexplorer version` will print in the following format: `1.0b233-4-g7c834bf-dirty`.
+* The first part is the most recent release tag. (`1.0b233`)
+* The second part is the number of commits since the tag. (`4`)
 * The next is the hash of the most recent commit. (`g7c834bf`)
 * The optional `-dirty` flag indicates that the local repository has uncommitted changes.
 
-## Alternate Installs
-We highly recommend using the Anaconda Python 3.7 Distribution using the straightforward instructions provided above. While we continue to support Python 2.7 installations for the time being, this will not continue indefinitely.
-
-Below we offer guidance for installing the Python 2.7 version alongside Python 3 using Anaconda, and for installing without Anaconda, with notes on dependencies.
-
-### Python 2 alongside Python 3
-The InPhO Topic Explorer is compatible with Python 2.7. Anaconda for Python 3.6 makes it possible to set up a side-by-side install of Python 2.7 so you can use both Python 3.7 and Python 2.7.
-
-1.  Install the [Anaconda Python 3.7 Distribution](https://www.anaconda.com/distribution/#download-section).
-2.  Open a terminal and run `conda create -n py27 python=2.7 anaconda`. This will create a Python 2.7 Anaconda environment.
-3.  Run `source activate py27` to activate the Python 2.7 bindings. You should see `(py27)` before your prompt.
-4.  Use either the Default or Developer [install instructions](#installation), skipping the step to install Anaconda Python 2.7.
-5.  Run `source deactivate` to deactivate Python 2.7 bindings and reactivate Python 3.7 bindings. Note that the `topicexplorer` command will only work when the Python 2.7 bindings are activated.
-
-### Non-Anaconda Install
- - **Miniconda**
-   1.  If using Miniconda (a small version of Anaconda), the necessary packages are: `conda install numpy scipy scikit-learn nltk matplotplib ipython unidecode wget decorator chardet ujson requests notebook`
-
- - **Debian/Ubuntu**
-   1.  `sudo apt-get-install build-essential python-dev python-pip python-numpy python-matplotlib python-scipy python-ipython`
-
-   2.  [IPython Notebooks](http://ipython.org/install.html)
-
- - **Windows**
-   1.  Install [Microsoft Visual C++ Compiler for Python 2.7](http://www.microsoft.com/en-us/download/details.aspx?id=44266)
-
-   2.  Install the Python packages below:
-       *   [Numpy](http://sourceforge.net/projects/numpy/files/NumPy/)
-       *   [Scipy](http://sourceforge.net/projects/scipy/files/scipy/)
-       *   [matplotlib](http://matplotlib.org/downloads.html)
-       *   [IPython Notebooks](http://ipython.org/install.html)
-
 ## Deployment
-The Topic Explorer includes a simple HTTP server through the Bottle Web Framework. This simple server is what the `topicexplorer launch` and `topicexplorer serve` commands use.
+The Topic Explorer server is built on the Bottle Web Framework. The `topicexplorer launch` and `topicexplorer serve` commands run it with the production-quality [Waitress](https://docs.pylonsproject.org/projects/waitress/) WSGI server, wrapped in a Paste transaction logger for request logging.
 
 If you wish to host a high-traffic version of InPhO-TE, we recommend using the Apache Web Server and the mod_wsgi module. This infrastructure powers the demos at [http://inphodata.cogs.indiana.edu/] and is readily available on cloud compute platforms. Details for that configuration are below.
 
@@ -123,7 +103,7 @@ If you have deployed InPhO-TE using another infrastructure, please submit a pull
     	CustomLog /var/www/topicexplorer/log/access.log combined
     
     	WSGIDaemonProcess topicexplorer user=www-data group=www-data \
-    	  python-path=[fill in; e.g. /home/jaimie/anaconda3/lib/python3.7/site-packages/]
+    	  python-path=[fill in; e.g. /home/jaimie/topic-explorer/.venv/lib/python3.12/site-packages/]
     	WSGIScriptAlias /ap /var/www/topicexplorer/app.wsgi
     	
     	<Directory /var/www/topicexplorer>
@@ -204,7 +184,7 @@ A [BibTeX file](https://github.com/inpho/topic-explorer/blob/master/citation.bib
 ## Collaboration and Maintenance
 The InPhO Topic Explorer is maintained by [Jaimie Murdock](http://jamram.net/):
 
- -  E-mail: jaimie.murdock@gmail.com
+ -  E-mail: jaimie@inphoproject.org
  -  Twitter: [@JaimieMurdock](http://twitter.com/JaimieMurdock)
  -  GitHub: [@JaimieMurdock](http://github.com/JaimieMurdock)
  -  Homepage: [http://jamram.net/](http://jamram.net/)

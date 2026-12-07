@@ -20,7 +20,7 @@ integrations:
 1.  `HTRC Algorithms`_ provide a push-button way to run the Topic Explorer on a
     remote machine and export model files for further analysis on a personal
     computer.
-2.  `HTRC Data Capsules`_ provide a secure virtual machine for resarchers
+2.  `HTRC Data Capsules`_ provide a secure virtual machine for researchers
     wanting to derive their own datasets.
 3.  `HTRC Extracted Features`_ allow for training of topic models on a personal
     computer through word counts.
@@ -34,7 +34,7 @@ display titles in the browser and links to the fulltext views at HathiTrust.
 .. _HathiTrust Research Center:
     https://analytics.hathitrust.org/
 .. _HTRC Data Capsules: #working-with-htrc-data-capsules
-.. _HTRC Extracted Features: #working-with-htrc0extracted-features
+.. _HTRC Extracted Features: #working-with-htrc-extracted-features
 .. _HTRC Algorithms: #working-with-htrc-algorithms
 .. _non-consumptive research: 
 .. _non-consumptive use:
@@ -46,7 +46,7 @@ Non-consumptive Research
 --------------------------
 Research conducted with in-copyright HathiTrust resources must adhere to the
 principles of *non-consumptive research*, as defined by the 2010 *Authors Guild
-v. Google* ammended settlement agreement:
+v. Google* amended settlement agreement:
 
     "Non-Consumptive Research" means research in which computational analysis is
     performed on one or more Books, but not research in which a researcher reads or
@@ -72,7 +72,7 @@ With this list of identifiers, volumes can be downloaded for use in the `HTRC
 Data Capsules`_ or via the `HTRC Extracted Features`_ capacity.
 
 
-HahtiTrust Collection Builder
+HathiTrust Collection Builder
 '''''''''''''''''''''''''''''''
 Members of HathiTrust partner institutions can login and create curated
 collections of HathiTrust materials using the `Collection Builder`_. Non-members
@@ -131,7 +131,9 @@ Three files are available for download:
     This file contains the topics for each model trained, the top 10 terms in
     each topic, and their probabilities.
 ``cluster.csv``
-    This file contains information that drives
+    This file contains the pairwise topic distances that drive the position and
+    color of each circle in the interactive topic-cluster visualization. It can
+    also be loaded into other analysis tools.
 
 .. _Sign in to HTRC Analytics.:
     https://analytics.hathitrust.org/signin

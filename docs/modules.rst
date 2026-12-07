@@ -1,7 +1,7 @@
 Project Structure
 ===================
 
-Each action is governed by three primary functions:
+Each action is governed by two primary functions:
 1. `populate_parser(parser)`
 2. `main()`
 

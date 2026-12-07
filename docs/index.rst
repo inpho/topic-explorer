@@ -22,6 +22,8 @@ Contents:
    htrc
    cookbook
    rest_api
+   modules
+   contributing
 
 
 
