@@ -1,14 +1,14 @@
 Python Style Guidelines
 =========================
 
-Use the `pep8` tool:
+Use the `pycodestyle` tool (formerly ``pep8``):
 
 1. Install using `pip`::
 
-     pip install pep8
+     pip install pycodestyle
 
 2. Run using::
 
      cd /path/to/topic-explorer
-     pep8 topicexplorer
+     pycodestyle topicexplorer
 

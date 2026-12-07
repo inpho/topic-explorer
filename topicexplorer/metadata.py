@@ -32,6 +32,14 @@ Extract Metadata (``-e``)
 Extracts all metadata to a TSV file.
 
 
+Add Metadata (``-a``)
+'''''''''''''''''''''''
+Adds metadata from a TSV file to the corpus. Rows are matched to documents by
+the label in the first column of each row. Every document and field must be
+specified, unless ``-f`` is also given, which inserts blank metadata for
+non-specified fields.
+
+
 List labels (``-l``)
 ''''''''''''''''''''''
 Extracts labels to a TSV file.

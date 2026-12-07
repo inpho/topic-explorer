@@ -65,7 +65,9 @@ Select the number of iterations to train each model.
 Number of Processes (``-p``)
 ''''''''''''''''''''''''''''''
 Select the number of processes to use. Defaults to using a single process.
-Multi-core machines can use more processes to accelerate training.
+Multi-core machines can use more processes to accelerate training. A negative
+value uses that many fewer than all available cores (e.g., ``-p -1`` leaves one
+core free).
 
 **Default:** ``-p 1``
 
@@ -96,6 +98,12 @@ If there are existing models for the specified values of ``-k``, train them for
 an additional ``--iter`` iterations.
 
 ``--continue`` cannot be used with ``--rebuild``.
+
+
+Dry run (``--dry-run``)
+'''''''''''''''''''''''''
+Run the command without training any models. Useful for testing automated
+pipelines and previewing which model files would be written.
 
 
 

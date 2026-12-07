@@ -25,11 +25,28 @@ Output Path (``-o``)
 """""""""""""""""""""""
 Specifies the output path for the `tez` file.
 
-**Default:** Current direcotry
+**Default:** The configuration file's name with a ``.tez`` extension, alongside the configuration file.
 
 ``--include-corpus``
 """"""""""""""""""""""
 Include the raw corpus for fulltext view. Corpus inclusion is disabled by default to protect copyrighted source data.
+
+
+``topicexplorer export-html``
+-------------------------------
+
+Exports a static version of the topic cluster visualization: a zip archive
+containing ``topics.html``, ``cluster.csv``, and ``topics.json`` that can be
+shared without running a Topic Explorer server.
+
+Command Line Arguments
+''''''''''''''''''''''''
+
+Output Path (``-o``)
+"""""""""""""""""""""""
+Specifies the output path for the zip archive.
+
+**Default:** ``topics.html.zip``
 
 
 ``topicexplorer import``
@@ -38,8 +55,10 @@ Include the raw corpus for fulltext view. Corpus inclusion is disabled by defaul
 Command Line Arguments
 ''''''''''''''''''''''''
 
-Output Path (``--o``)
+Output Path (``-o``)
 """""""""""""""""""""""
+Directory to unpack the `tez` file into.
+
 **Default:** Current directory
 
 Examples
@@ -50,5 +69,6 @@ This example shows how to use export and import.
 
     topicexplorer export workset.ini -o workset.tez
     topicexplorer import workset.tez
+    topicexplorer export-html workset.ini -o topics.html.zip
 
 

@@ -90,7 +90,7 @@ def main():
     # See issue http://bugs.python.org/issue22848
     parsers = parser.add_subparsers(help="select a command",
                                     parser_class=ArgumentParser,
-                                    metavar='{version,demo,update,init,prep,train,launch,notebook,metadata}')
+                                    metavar='{version,init,prep,train,launch,serve,notebook,demo,update,metadata,export,export-html,import}')
     version_parser = parsers.add_parser('version', help="Print the version and exit")
     version_parser.set_defaults(func='version')
 
@@ -140,7 +140,7 @@ def main():
     
     # Metadata Parser
     parser_metadata = parsers.add_parser('metadata', 
-        help="Add spaces before unicode chars")
+        help="Manage document metadata")
     metadata.populate_parser(parser_metadata)
     parser_metadata.set_defaults(func="metadata")
     
@@ -187,7 +187,7 @@ def main():
             if p in sys.argv[1:]:
                 subargs_idx = sys.argv.index(p) + 1
                 subargs = sys.argv[subargs_idx:]
-                subparser = locals()['parser_' + p]
+                subparser = locals()['parser_' + p.replace('-', '_')]
                 # this might cause an error in the subparser, in which case
                 # we actually want to show that error first
                 args = subparser.parse_args(subargs)

@@ -13,8 +13,10 @@ class _VersionModule(types.ModuleType):
         try:
             return version("topicexplorer")
         except PackageNotFoundError:
-            # package is not installed (e.g. running from a source checkout)
-            return "1.0b234"
+            # package is not installed (e.g. running from a source checkout).
+            # Keep aligned with fallback_version in pyproject.toml; bump both
+            # together when cutting a new release.
+            return "1.0b235"
 
     @property
     def __pretty_version__(self):

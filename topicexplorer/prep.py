@@ -28,7 +28,7 @@ While most natural language processing (NLP) tools exclude common words,
 ``topicexplorer prep`` also provides functionality to remove low-frequency
 words. 
 
-The contribution of low-freuqency words to the probability distribution
+The contribution of low-frequency words to the probability distribution
 is negligible -- if a word only occurs once in a 1 million word corpus (which
 can easily be hit with only 25-50 volumes), then it has a .000001 probability of
 occurring. The runtime improvements gained from excluding these low frequency
@@ -96,9 +96,23 @@ notation and OCR errors.
 **Recommended, but not default:** ``--min-word-len 3``
 
 
-Custom stopwords (``-stopword-file``)
+Custom stopwords (``--stopword-file``)
 ---------------------------------------
 Remove custom words from the corpus.
+
+
+Language (``--lang``)
+----------------------
+Select the language(s) of the corpus by 2-letter code to determine which
+stoplists are applied, e.g., ``en`` for English. Multiple codes can be given.
+When omitted, candidate languages are detected automatically and confirmed
+interactively::
+
+    topicexplorer prep workset --lang en
+
+.. note::
+
+    This flag is hidden from ``topicexplorer prep -h`` output.
 
 
 Quiet mode (``-q``)
@@ -198,9 +212,9 @@ def lang_prompt(languages):
 
 def get_candidate_words(c, n_filter, sort=True, words=None,
                         items=None, counts=None):
-    """ Takes a corpus and a filter and reutrns the candidate words.
-    If n_filter > 0, filter words occuring at least n_filter times.
-    If n_filter < 0, filter words occuring less than n_filter times.
+    """ Takes a corpus and a filter and returns the candidate words.
+    If n_filter > 0, filter words occurring at least n_filter times.
+    If n_filter < 0, filter words occurring less than n_filter times.
     """
     if n_filter == 0:
         return []

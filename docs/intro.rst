@@ -20,22 +20,29 @@ available at `<https://www.hypershelf.org>`_.
 
 Installation
 --------------
-1.  Install `Anaconda for Python 3.6`_. During "Advanced Options" choose "Add
-    Anaconda to my PATH environment variable".
+1.  Install `uv`_, a fast Python package and environment manager that
+    provisions a suitable Python (3.12+) automatically if you don't have one.
 2.  Open a Terminal (Mac and Linux) or PowerShell (Windows).
-3.  Run ``pip install --pre topicexplorer``.
+3.  Install the Topic Explorer as an isolated command-line tool:
+
+    ``uv tool install --prerelease=allow topicexplorer``
     
-    **Note:** ``--pre`` has *two* `-` characters.
+    **Note:** ``--prerelease=allow`` is required while only beta releases are
+    published. When the ``1.0`` release happens, it will no longer be necessary.
+    If ``topicexplorer`` fails with ``ModuleNotFoundError: pkg_resources``,
+    install from the repository instead:
+    ``uv tool install 'topicexplorer @ git+https://github.com/inpho/topic-explorer.git'``.
 
 4.  Test installation by typing ``topicexplorer -h`` to print usage 
     instructions.
 
-.. _Anaconda for Python 3.6: https://www.anaconda.com/download/
+.. _uv: https://docs.astral.sh/uv/
 
 
 Example Workflow
 ------------------
-The Topic Explorer is a 4-step process. Each step creates or modifies a
+The core Topic Explorer workflow is a 4-step process, with one final step to
+quit the server. Each of the first four steps creates or modifies a
 ``.ini`` file that defines the links to corpus and model files, along with
 other configuration options.
 
@@ -121,12 +128,12 @@ Collaboration and Maintenance
 -------------------------------
 The InPhO Topic Explorer is maintained by `Jaimie Murdock`_:
 
--  E-mail: `<jammurdo@indiana.edu>`_
+-  E-mail: `<jaimie@inphoproject.org>`_
 -  Twitter: `@JaimieMurdock <https://twitter.com/JaimieMurdock>`_
 -  GitHub: `@JaimieMurdock <https://github.com/JaimieMurdock>`_
 -  Homepage `<http://jamram.net>`_
 
-.. _Jaimie Murdock: http:/jamram.net/
+.. _Jaimie Murdock: http://jamram.net/
 
 Please report issues on the `issue tracker`_ or contact Jaimie directly.
 

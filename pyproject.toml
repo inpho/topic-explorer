@@ -93,6 +93,17 @@ htrc = [
     "htrc"
 ]
 
+docs = [
+    "sphinx",
+    # sphinxcontrib-redoc imports six and pkg_resources (removed from
+    # setuptools 81+), and relies on PyYAML/jsonschema without declaring them.
+    "sphinxcontrib-redoc",
+    "setuptools<81",
+    "six",
+    "jsonschema",
+    "PyYAML",
+]
+
 [dependency-groups]
 dev = [
     "coverage",
@@ -111,4 +122,6 @@ include = ["topicexplorer*"]
 [tool.setuptools_scm]
 version_scheme = "no-guess-dev"
 local_scheme = "dirty-tag"
-fallback_version = "0.0.0"
+# Keep aligned with the fallback literal in topicexplorer/version.py; bump both
+# together when cutting a new release.
+fallback_version = "1.0b235"

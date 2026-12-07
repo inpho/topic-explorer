@@ -148,9 +148,13 @@ flag. They are:
 -   *default* -- default tokenizer. normalizes with removed punctuation and
     digits. Re-hyphenates multi-character dashes by adding spaces to split
     words.
--   *simple* -- normalies by removing digits and a limited set of punctuation.
+-   *simple* -- normalizes by removing digits and a limited set of punctuation.
 -   *ltc* -- late classical Chinese tokenizer.
 -   *zh* -- modern Chinese tokenizer
+-   *inpho* -- phrasal tokenizer matching multi-word terms from the `InPhO
+    ontology <https://inpho.cogs.indiana.edu/>`_.
+-   *brain* -- phrasal tokenizer matching terms from the `ABI Human Brain Atlas
+    ontologies <http://help.brain-map.org/display/api/Atlas+Drawings+and+Ontologies>`_.
 
 Unidecode (``--unidecode``)
 -----------------------------

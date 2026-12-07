@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Created on Sun Apr 17 23:15:56 2016
+Computes the data behind the topic-cluster visualization.
 
-@author: adi
+The ``dimensionReduce`` class merges the topic-word matrices from all trained
+models into a single matrix, embeds each topic in two dimensions with isomap,
+groups topics with k-means, and writes the result (``k,topic,orig_x,orig_y,
+cluster`` per row) as the ``cluster.csv`` file consumed by the cluster view.
+
+Run standalone on an ini file to regenerate its cluster file.
 """
 
 import ast
@@ -40,7 +45,7 @@ class dimensionReduce(object):
     
     def combine(self):
         """
-        Merges the topic-word matric from multiple topic models.
+        Merges the topic-word matrix from multiple topic models.
         """
         if len(self.topic_range) < 1:
             raise IndexError("No topic range")
