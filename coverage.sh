@@ -13,11 +13,28 @@ EXIT=$(($EXIT+$?))
 # Special thanks on the `trap` semantics to:
 # http://veithen.github.io/2014/11/16/sigterm-propagation.html
 set -m # Reactivate monitor mode!
-$CMD -m topicexplorer.server -p 8000 --no-browser ap.ini &
+
+# Fail fast if something else already holds the test port: otherwise every
+# URL check below would silently pass against that foreign server while our
+# own (background) server dies on bind.
+if curl -s -o /dev/null --max-time 2 http://localhost:8000/; then
+    echo "FATAL: port 8000 is already in use; free it before running coverage.sh" >&2
+    exit 1
+fi
+
+$CMD -m topicexplorer.server -p 8000 -q --no-browser ap.ini &
 DEMO_PID=$!
 
 trap 'echo "trying to kill $DEMO_PID" && kill -2 $DEMO_PID && echo "killed $DEMO_PID" && wait $DEMO_PID && echo "waited for $DEMO_PID";' INT
 sleep 15
+
+# The URL checks below only assert HTTP status codes; if our server never
+# started (e.g. bind failure), those checks must not run against whatever
+# else answers on the port. Require the server process to still be alive.
+if ! kill -0 $DEMO_PID 2>/dev/null; then
+    echo "FATAL: demo server (pid $DEMO_PID) exited before URL checks ran" >&2
+    EXIT=$(($EXIT+1))
+fi
 
 test_url () {
     return $([[ $(curl -i $1 2>/dev/null | head -n 1 | cut -d$' ' -f2) == $2 ]])
@@ -115,8 +132,7 @@ EXIT=$(($EXIT+$?))
 #$CMD -m unittest2
 #EXIT=$(($EXIT+$?))
 
-pip install pytest
-$CMD -m pytest tests/test_prep.py tests/test_topicexplorer_lib_pdf.py
+$CMD -m pytest tests/
 EXIT=$(($EXIT+$?))
 
 coverage report
