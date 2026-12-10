@@ -1,4 +1,3 @@
-from codecs import open
 from configparser import ConfigParser
 
 def read(filename):

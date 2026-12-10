@@ -1,4 +1,3 @@
-from codecs import open
 import os
 import os.path
 from zipfile import ZipFile

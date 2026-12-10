@@ -11,7 +11,6 @@ Run standalone on an ini file to regenerate its cluster file.
 """
 
 import ast
-from codecs import open
 from collections import defaultdict
 from configparser import ConfigParser as ConfigParser
 from itertools import repeat, chain
@@ -91,7 +90,7 @@ class dimensionReduce(object):
         topics = [range(k) for k in self.topic_range]
         topics = chain(*topics)
 
-        with open(filename, 'w') as outfile:
+        with open(filename, 'w', encoding='utf-8') as outfile:
             outfile.write('k,topic,orig_x,orig_y,cluster\n')
             for k, topic, isomap, label in zip(ks, topics, self.isomap.embedding_, self.kmeans.labels_):
                 orig_x, orig_y = isomap

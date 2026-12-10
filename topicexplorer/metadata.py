@@ -81,7 +81,6 @@ The argument is only a flag, and does not require a TSV file to be specified.
 """
 
 from ast import literal_eval
-from codecs import open 
 import csv
 import os.path
 
@@ -129,7 +128,7 @@ def extract_metadata(corpus, ctx_type, filename, format='tsv'):
     Takes a corpus object, a context_type, and a filename to export
     all metadata to.
     """
-    with open(filename, 'w') as csvfile:
+    with open(filename, 'w', encoding='utf-8') as csvfile:
         writer = csv.writer(csvfile, delimiter='\t', quoting=csv.QUOTE_NONE)
         ctx_index = corpus.context_types.index(ctx_type)
 
@@ -146,7 +145,7 @@ def extract_labels(corpus, ctx_type, filename):
     label_name = doc_label_name(ctx_type)
     labels = corpus.view_metadata(ctx_type)[label_name]
 
-    with open(filename, 'w') as outfile:
+    with open(filename, 'w', encoding='utf-8') as outfile:
         outfile.write(label_name + '\n')
         for label in labels:
             outfile.write(label + '\n')
@@ -272,7 +271,7 @@ def main(args):
         extract_metadata(c, context_type, args.extract)
     if args.htrc:
         config = add_htrc_metadata(config, corpus=c)
-        with open(args.config_file, "w") as configfh:
+        with open(args.config_file, "w", encoding='utf-8') as configfh:
             config.write(configfh)
 
 

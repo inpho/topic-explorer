@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-from codecs import open
 import concurrent.futures
 from glob import glob
 from io import BytesIO

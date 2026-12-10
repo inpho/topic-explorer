@@ -134,7 +134,6 @@ pipelines.
 text = str  # used to cast values for JSON serialization
 
 import ast
-from codecs import open
 from configparser import RawConfigParser as ConfigParser, NoOptionError
 import csv
 from datetime import datetime, timedelta
@@ -551,7 +550,7 @@ class Application(Bottle):
 
             labels = []
             if self.label_file:
-                with open(self.label_file) as labels_in:
+                with open(self.label_file, encoding='utf-8') as labels_in:
                     for label in labels_in:
                         label = label.strip()
                         labels.append(label)
@@ -699,7 +698,7 @@ class Application(Bottle):
 
         @self.route('/icons.js')
         def icons():
-            with open(get_static_resource_path('www/icons.js')) as icons:
+            with open(get_static_resource_path('www/icons.js'), encoding='utf-8') as icons:
                 text = '{0}\n var icons = {1};'\
                     .format(icons.read(), json.dumps(self.icons))
             return text
@@ -893,7 +892,7 @@ def get_host_port(args):
 
             # write deep copy without DEFAULT section
             # this preserves DEFAULT for rest of program
-            with open(args.config, 'w') as configfh:
+            with open(args.config, 'w', encoding='utf-8') as configfh:
                 new_config.write(configfh)
 
     # hostname assignment

@@ -1,5 +1,4 @@
 from argparse import ArgumentParser
-from codecs import open
 import json
 from multiprocessing import Process
 import os
@@ -31,7 +30,7 @@ def main(args):
         files.append(output)
 
         output = os.path.join(OUTPUT_DIR, 'cluster.csv')
-        with open(output, 'w') as outfile:
+        with open(output, 'w', encoding='utf-8') as outfile:
             outfile.write(app.get('/cluster.csv').text)
         files.append(output)
 

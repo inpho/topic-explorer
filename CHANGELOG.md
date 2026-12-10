@@ -19,6 +19,7 @@ This CHANGELOG follows the conventions at [Keep a CHANGELOG](http://keepachangel
   - Replaced all uses of `np.in1d` (removed in NumPy 2.4) with `np.isin`.
   - Removed the dead `scipy.stats.itemfreq` fallback from `prep.get_item_counts`; `itemfreq` no longer exists on modern SciPy and `np.unique(..., return_counts=True)` always works.
   - Progress bars use the modern `max_value` keyword instead of the deprecated `maxval`.
+  - Dropped the Python-2-era `from codecs import open` idiom in favor of the builtin `open()` (deprecated on Python 3.13+); text-mode call sites that relied on codecs' implicit encoding now pass `encoding='utf-8'` explicitly. The test suite runs warning-free.
 
 ## [1.0b234] - 2026-12-06
 - Fixed:

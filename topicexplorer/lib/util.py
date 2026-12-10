@@ -1,7 +1,6 @@
 """
 topicexplorer.lib.util contains some helper functions for command prompts, argparse, and globing
 """
-from codecs import open
 import fnmatch
 from glob import glob
 import os

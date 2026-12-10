@@ -2,7 +2,6 @@
 # -*- encoding: UTF-8 -*-
 # http://yongsun.me/2013/06/simple-implementation-of-mmseg-with-python/
 
-import codecs
 import sys
 from math import log
 from collections import defaultdict
@@ -54,12 +53,11 @@ class Dict (Trie):
         self.load(fname)
 
     def load(self, fname):
-        file = codecs.open(fname, 'r', 'utf-8')
-        for line in file:
-            # TODO: examine why algorithm isn't using the frequencies
-            freq, word = line.strip().split()
-            self.add(word, word)
-        file.close()
+        with open(fname, 'r', encoding='utf-8') as file:
+            for line in file:
+                # TODO: examine why algorithm isn't using the frequencies
+                freq, word = line.strip().split()
+                self.add(word, word)
 
 class CharFreqs (defaultdict):
     def __init__ (self, fname):
@@ -67,11 +65,10 @@ class CharFreqs (defaultdict):
         self.load(fname)
 
     def load (self, fname):
-        file = codecs.open(fname, 'r', 'utf-8')
-        for line in file:
-            freq, ch = line.strip().split()
-            self[ch] = freq
-        file.close()
+        with open(fname, 'r', encoding='utf-8') as file:
+            for line in file:
+                freq, ch = line.strip().split()
+                self[ch] = freq
         
 class MMSeg:
     class Chunk:

@@ -1,5 +1,4 @@
 import ast
-from codecs import open
 import os
 import os.path
 from tempfile import NamedTemporaryFile
