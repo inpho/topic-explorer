@@ -144,16 +144,8 @@ langs_rev = dict((v, k) for k, v in langs.items())
 
 
 def get_item_counts(x):
-    from scipy.stats import itemfreq
     import numpy as np
-    try:
-        # for speed increase with numpy >= 1.9.0
-        items, counts = np.unique(x, return_counts=True)
-    except:
-        # for compatability
-        ifreq = itemfreq(x)
-        items = ifreq[:, 0]
-        counts = ifreq[:, 1]
+    items, counts = np.unique(x, return_counts=True)
     return items, counts
 
 def get_corpus_counts(c):
@@ -245,7 +237,7 @@ def get_mask(c, words=None, filter=None):
         mask[filter] = True
 
     if words is not None:
-        ix = np.in1d(c.words, list(words))
+        ix = np.isin(c.words, list(words))
         ix = np.where(ix)
         mask[ix] = False              # Set unwanted elements to False
 
@@ -334,7 +326,7 @@ def get_high_filter(c, words=None, items=None, counts=None):
                 else:
                     input_filter = int(input("Enter the maximum rate: ").replace('x', ''))
                 candidates = get_candidate_words(c, input_filter, words=words, items=items, counts=counts)
-                places = np.in1d(c.words, candidates)
+                places = np.isin(c.words, candidates)
                 places = dict(zip(candidates, np.where(places)[0]))
                 candidates = sorted(candidates, key=lambda x: counts[places[x]], reverse=True)
                 filtered_counts = counts[get_mask(c, words)]
@@ -421,7 +413,7 @@ def get_low_filter(c, words=None, items=None, counts=None):
                     input_filter = int(input("Enter the minimum rate: ").replace('x', ''))
 
                 candidates = get_candidate_words(c, -input_filter, words=words, items=items, counts=counts)
-                places = np.in1d(c.words, candidates)
+                places = np.isin(c.words, candidates)
                 places = dict(zip(candidates, np.where(places)[0]))
                 candidates = sorted(candidates, key=lambda x: counts[places[x]])
                 filtered_counts = counts[get_mask(c, words)]

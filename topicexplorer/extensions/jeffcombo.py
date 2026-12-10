@@ -67,7 +67,7 @@ def label(doc):
             return "LETTER -- " + newdoc
     elif app.context_type == 'page':
         context_md = ctx_md['page']
-        where = np.squeeze(np.where(np.in1d(context_md['page_label'], [doc])))
+        where = np.squeeze(np.where(np.isin(context_md['page_label'], [doc])))
         page_no = context_md['file'][where]
         page_no = page_no.split('/')[-1]
         page_no = page_no.replace('.txt', '')

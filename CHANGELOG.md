@@ -10,6 +10,16 @@ This CHANGELOG follows the conventions at [Keep a CHANGELOG](http://keepachangel
 
 ## Unreleased
 
+## [1.0b236] - 2026-12-09
+- Changed:
+  - Upgraded to `vsm>=1.0.0b3`, which requires the new dependency floors below and fixes its own NumPy 2 compatibility (including the `\g` SyntaxWarning in `corpusbuilders.util`).
+  - Raised dependency floors for NumPy 2 support: `numpy>=2.4,<3`, `scipy>=1.18,<2`, `progressbar2>=4.0`.
+- Fixed:
+  - Word search (`/<k>/word_docs.json`) no longer fails with "Must specify a query" under NumPy 2: the bytes-word dtype check used `np.string_`, removed in NumPy 2.0, and now compares against `np.bytes_`.
+  - Replaced all uses of `np.in1d` (removed in NumPy 2.4) with `np.isin`.
+  - Removed the dead `scipy.stats.itemfreq` fallback from `prep.get_item_counts`; `itemfreq` no longer exists on modern SciPy and `np.unique(..., return_counts=True)` always works.
+  - Progress bars use the modern `max_value` keyword instead of the deprecated `maxval`.
+
 ## [1.0b234] - 2026-12-06
 - Fixed:
   - Topic bar hover state no longer gets stuck in Chrome 144+. Hovering previously reordered SVG elements under the pointer, which since Chrome 144 breaks mouseout/mouseleave dispatch and left bars highlighted after the cursor had left. The hover border is now drawn with an always-on-top outline rect instead of reordering elements ([crbug.com/478779832](https://issues.chromium.org/issues/478779832)).

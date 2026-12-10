@@ -471,7 +471,7 @@ class Application(Bottle):
 
             try:
                 query = request.query.q.lower()
-                if self.c.words.dtype.type == np.string_:
+                if self.c.words.dtype.type == np.bytes_:
                     query = query.encode('ascii', 'ignore')
                 
                 query = query.split('|')

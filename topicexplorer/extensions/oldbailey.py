@@ -28,7 +28,7 @@ def label(doc):
     global ctx_md
 
     context_md = ctx_md['page']
-    where = np.squeeze(np.where(np.in1d(context_md['page_label'], [str(doc)])))
+    where = np.squeeze(np.where(np.isin(context_md['page_label'], [str(doc)])))
     if where:
         title = np.array(context_md[where])['title']
         return str(title)

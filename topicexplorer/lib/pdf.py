@@ -91,7 +91,7 @@ def main(path_or_paths, output_dir=None, verbose=1):
 
         if verbose == 1:
             pbar = ProgressBar(widgets=[Percentage(), Bar()],
-                               maxval=len(futures)).start()
+                               max_value=len(futures)).start()
 
             for file_n, f in enumerate(concurrent.futures.as_completed(futures)):
                 pbar.update(file_n)

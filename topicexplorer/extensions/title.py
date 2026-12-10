@@ -28,6 +28,6 @@ def init(_app, config_file):
 
 def label(doc):
     context_md = app.c.view_metadata(app.context_type)
-    where = np.squeeze(np.where(np.in1d(context_md['article_label'], [doc])))
+    where = np.squeeze(np.where(np.isin(context_md['article_label'], [doc])))
     return context_md['title'][where] 
 

@@ -42,22 +42,22 @@ dependencies = [
     "matplotlib>=2.0.0",
     "nltk>=3.0.0,<4.0.0",
     "notebook>=4.0.0",
-    "numpy<2.0.0",
+    "numpy>=2.4,<3",
     "packaging",
     "Paste>=3.8",
     "pdfminer.six>=20240706",
     "profilehooks>=1.8.0",
-    "progressbar2>=3.18.0",
+    "progressbar2>=4.0",
     "pybtex>=0.21",
     "pystache>=0.5.4",
     "requests>=2.32.4",
     "scikit-learn>=0.18.1",
-    "scipy>=0.19.0",
+    "scipy>=1.18,<2",
     "snakeviz>=0.4.0",
     "sortedcontainers>=1.5.7",
     "ujson>=5.4.0",
     "Unidecode",
-    "vsm>=1.0.0b1",
+    "vsm>=1.0.0b3",
     "waitress>=3.0.1",
     "webtest>=2.0.29",
     "wget>=3.2",
@@ -107,6 +107,7 @@ docs = [
 [dependency-groups]
 dev = [
     "coverage",
+    "GitPython",
     "pytest",
 ]
 
@@ -124,4 +125,4 @@ version_scheme = "no-guess-dev"
 local_scheme = "dirty-tag"
 # Keep aligned with the fallback literal in topicexplorer/version.py; bump both
 # together when cutting a new release.
-fallback_version = "1.0b235"
+fallback_version = "1.0b236"

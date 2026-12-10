@@ -58,7 +58,7 @@ def create_corpus(ids, nltk_stop=False, freq=0, verbose=1):
     filtered_ids = [os.path.basename(p).replace('.json.bz2','') for p in paths]
 
     if verbose:
-        pbar = ProgressBar(widgets=[Percentage(), Bar()], maxval=len(ids))
+        pbar = ProgressBar(widgets=[Percentage(), Bar()], max_value=len(ids))
         pbar = pbar.start()
         n = 0
 
