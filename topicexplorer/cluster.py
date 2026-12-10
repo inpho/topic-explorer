@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Computes the data behind the topic-cluster visualization.
 
@@ -24,7 +23,7 @@ from vsm.viewer.wrappers import doc_label_name
 
 
 
-class dimensionReduce(object):
+class dimensionReduce:
     def __init__(self,config_name):
         self.config_file = config_name        
         self.model = moduleLoad(self.config_file)
@@ -110,7 +109,7 @@ class keydefaultdict(defaultdict):
             return ret
             
 # load in the configuration file
-class moduleLoad(object):
+class moduleLoad:
     
     def __init__(self,config_name):
         self.config_file = config_name

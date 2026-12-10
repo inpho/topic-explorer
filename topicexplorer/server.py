@@ -225,7 +225,7 @@ class Application(Bottle):
                  context_type='', label_module=None, config_file='',
                  fulltext=False, corpus_path='', tokenizer='default',
                  label_file=None, **kwargs):
-        super(Application, self).__init__()
+        super().__init__()
 
         self.config_file = config_file
 

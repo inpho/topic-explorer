@@ -21,11 +21,11 @@ def _inpho_token_generator(document):
     short_patterns = set(w[0] for w in short_patterns)
 
     while rest:
-        if u' ' not in rest:
+        if ' ' not in rest:
             yield rest
             return
 
-        first, rest = rest.split(u' ', 1)
+        first, rest = rest.split(' ', 1)
         rest = rest.strip()
 
         # always yield the raw string
@@ -38,7 +38,7 @@ def _inpho_token_generator(document):
 
        
         # search the database for keywords
-        patterns = query.filter(Searchpattern.searchpattern.like(first + u' %')).all()
+        patterns = query.filter(Searchpattern.searchpattern.like(first + ' %')).all()
         
         exact_match = query.filter(Searchpattern.searchpattern==first).first()
         if exact_match is not None:
@@ -46,13 +46,13 @@ def _inpho_token_generator(document):
 
         for p in patterns:
             # check if multi-phrase starts match in the rest of the phrase.
-            if u' ' in p.searchpattern:
-                first_pattern_word, longpattern = p.searchpattern.split(u' ',  1)
+            if ' ' in p.searchpattern:
+                first_pattern_word, longpattern = p.searchpattern.split(' ',  1)
                 if first == first_pattern_word and (rest == longpattern 
-			or rest.startswith(longpattern + u' ')):
-                    yield u"inpho:{}".format(p.entity.ID)
+			or rest.startswith(longpattern + ' ')):
+                    yield "inpho:{}".format(p.entity.ID)
             elif first == p.searchpattern:
-                yield u"inpho:{}".format(p.entity.ID)
+                yield "inpho:{}".format(p.entity.ID)
 
 
 def inpho_tokenizer(document):

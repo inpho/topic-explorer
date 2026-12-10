@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import os
 
 import platform
@@ -17,9 +16,9 @@ modern_mmseg = mmseg.MMSeg(modern_dic, chrs)
 
 def is_flagged(toke_number):
              # '基本汉字'(Basic Chinese Character),20902 characters,'4E00-9FA5'
-    return ((toke_number > ord(u'\u4E00') - 1 and toke_number < ord(u'\u9FEF') + 1) or \
+    return ((toke_number > ord('\u4E00') - 1 and toke_number < ord('\u9FEF') + 1) or \
             # '扩展A'(Expansion A),6582 characters,'3400-4DB5'
-                (toke_number > ord(u'\u3400') - 1 and toke_number < ord(u'\u4DB5') + 1) or \
+                (toke_number > ord('\u3400') - 1 and toke_number < ord('\u4DB5') + 1) or \
             # '扩展B'(Expansion B),42711 characters,'20000-2A6D6'
                 (toke_number > int('20000', 16) - 1 and toke_number < int('2A6D6', 16) + 1) or \
             # '扩展C'(Expansion C),4149 characters,'2A700-2B734'

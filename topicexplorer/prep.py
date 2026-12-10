@@ -306,7 +306,7 @@ def get_high_filter(c, words=None, items=None, counts=None):
                 percentage = 1. - (counts[counts < bin].sum() / float(c.original_length))
                 print("{0:>5.0f}x".format(bin).rjust(8), end=' ')
                 print('{0:2.1f}%'.format(percentage * 100).rjust(8), end=' ')
-                print((u'\u2588' * int(percentage * 36)).ljust(36), end=' ')
+                print(('\u2588' * int(percentage * 36)).ljust(36), end=' ')
                 print("  {0:0.0f} words".format((filtered_counts >= bin).sum()).rjust(14), end=' ')
                 print(">= {0:>5.0f}x".format(bin).ljust(8))
 
@@ -332,7 +332,7 @@ def get_high_filter(c, words=None, items=None, counts=None):
 
                 print("Filter will remove", filtered_counts[filtered_counts >= input_filter].sum(), end=' ')
                 print("occurrences", "of these", len(filtered_counts[filtered_counts >= input_filter]), "words:")
-                print(u' '.join(candidates))
+                print(' '.join(candidates))
 
                 print("\nFilter will remove", filtered_counts[filtered_counts >= input_filter].sum(), end=' ')
                 print("occurrences", "of these", len(filtered_counts[filtered_counts >= input_filter]), "words.", end=' ')
@@ -390,7 +390,7 @@ def get_low_filter(c, words=None, items=None, counts=None):
                 percentage = (counts[counts <= bin].sum() / float(c.original_length))
                 print("{0:>5.0f}x".format(bin).rjust(8), end=' ')
                 print('{0:2.1f}%'.format(percentage * 100).rjust(8), end=' ')
-                print((u'\u2588' * int(percentage * 36)).ljust(36), end=' ')
+                print(('\u2588' * int(percentage * 36)).ljust(36), end=' ')
                 print("  {0:0.0f} words".format((filtered_counts <= bin).sum()).rjust(14), end=' ')
                 print("<= {0:>5.0f}x".format(bin).ljust(8))
                 if (filtered_counts < bin).sum() == len(filtered_counts):
@@ -419,7 +419,7 @@ def get_low_filter(c, words=None, items=None, counts=None):
 
                 print("Filter will remove", filtered_counts[filtered_counts <= input_filter].sum(), "tokens", end=' ')
                 print("of these", len(filtered_counts[filtered_counts <= input_filter]), "words:")
-                print(u' '.join(candidates))
+                print(' '.join(candidates))
 
                 print("\nFilter will remove", filtered_counts[filtered_counts <= input_filter].sum(), "tokens", end=' ')
                 print("of these", len(filtered_counts[filtered_counts <= input_filter]), "words.", end=' ')

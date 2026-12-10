@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 from configparser import RawConfigParser as ConfigParser
 import http.client
 import ssl
@@ -44,7 +44,7 @@ def get_metadata(folder, output):
 
 
 def record_data(id, sleep_time=1):
-    regex = re.compile('\W')
+    regex = re.compile(r'\W')
     url = "http://catalog.hathitrust.org/api/volumes/brief/recordnumber/{0}.json"
 
     url = url.format(id)
@@ -155,7 +155,7 @@ def getVolumesFromDataAPI(token, volumeIDs, concat=False):
 
     response = httpsConnection.getresponse()
 
-    if response.status is 200:
+    if response.status == 200:
         data = response.read()
     else:
         print("Unable to get volumes")
@@ -192,7 +192,7 @@ def getPagesFromDataAPI(token, pageIDs, concat):
 
     response = httpsConnection.getresponse()
 
-    if response.status is 200:
+    if response.status == 200:
         data = response.read()
     else:
         print("Unable to get pages")
@@ -232,7 +232,7 @@ def obtainOAuth2Token(username, password):
     response = httpsConnection.getresponse()
 
     # if response status is OK
-    if response.status is 200:
+    if response.status == 200:
         data = response.read()
 
         jsonData = json.loads(data)

@@ -1,5 +1,5 @@
 from configparser import ConfigParser
-from html.parser import HTMLParser
+from html import unescape
 import os.path
 import re
 
@@ -30,15 +30,15 @@ def init(app, config_file):
     global labels
     labels = get_titles()
     for id, label in labels.items():
-        label = re.sub("<.+>(.+)<\/.+>","\g<1>", label)
-        labels[id] = HTMLParser().unescape(label)
+        label = re.sub(r"<.+>(.+)</.+>", r"\g<1>", label)
+        labels[id] = unescape(label)
 
 
 def label(doc):
     global labels
 
     # support for SEP Archive corpora
-    if re.findall('\d{4}-', doc):
+    if re.findall(r'\d{4}-', doc):
         sem_year, doc = doc.split('-',1)
         sem = sem_year[:-4]
         year = sem_year[-4:]

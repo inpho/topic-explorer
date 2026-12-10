@@ -1,12 +1,9 @@
-#!/usr/bin/python 
-# -*- encoding: UTF-8 -*-
 # http://yongsun.me/2013/06/simple-implementation-of-mmseg-with-python/
 
-import sys
 from math import log
 from collections import defaultdict
 
-class Trie (object):
+class Trie:
     class TrieNode:
         def __init__ (self):
             self.val = 0
@@ -49,7 +46,7 @@ class Trie (object):
 
 class Dict (Trie):
     def __init__(self, fname):
-        super (Dict, self).__init__()
+        super().__init__()
         self.load(fname)
 
     def load(self, fname):
@@ -61,7 +58,7 @@ class Dict (Trie):
 
 class CharFreqs (defaultdict):
     def __init__ (self, fname):
-        super (CharFreqs, self).__init__(lambda:1)
+        super().__init__(lambda: 1)
         self.load(fname)
 
     def load (self, fname):
@@ -81,7 +78,7 @@ class MMSeg:
             self.degree = sum([log(float(chrs[x])) for x in words if len(x)==1 and float(chrs[x]) != 0])
 
         def __str__ (self):
-            return ' '.join(self.words).encode('UTF-8') + \
+            return ' '.join(self.words) + \
                    "(%f %f %f %f)" % (self.length, self.mean, self.var, self.degree)
 
         def __lt__ (self, other):
@@ -119,7 +116,6 @@ if __name__ == "__main__":
     chrs = CharFreqs("chars.dic")
     mmseg = MMSeg(dic, chrs)
 
-    enc = sys.getfilesystemencoding()
     while True:
         try:
             s = input("Test String: ")
