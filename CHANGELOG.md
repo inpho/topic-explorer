@@ -13,6 +13,7 @@ This CHANGELOG follows the conventions at [Keep a CHANGELOG](http://keepachangel
 ## [1.0b237] - 2026-12-09
 - Changed:
   - Removed remaining Python 2 legacy idioms: redundant `(object)` base classes, old-style `super(C, self)` calls, no-op `u''` string prefixes, PEP 263 coding declarations (UTF-8 is the source default in Python 3), and a stale `execfile()` comment in the docs config. Shebangs now name `python3`.
+  - `release.py`: added a `--skip-tag-check` flag to bypass the version tag checks, and fixed the "GitHub version tag already exists" check, which read local tags twice (GitPython's `Remote.repo` is an alias for the same repo) instead of querying GitHub; it now compares against origin via `git ls-remote`, so a release only proceeds when the local tag matches remote.origin.
 - Fixed:
   - `lib/mmseg.py`: `Chunk.__str__` concatenated bytes onto str, raising `TypeError` on any call under Python 3; it now returns a plain string. Also removed an unused `sys.getfilesystemencoding()` call and the module's dead `#!/usr/bin/python` shebang.
   - `extensions/sep.py`: used `HTMLParser().unescape()`, removed from the standard library in Python 3.9, so labeling SEP corpora always crashed; now uses `html.unescape`. Invalid regex escape sequences (`\/`, `\g<1>`, `\d`) are raw strings.
