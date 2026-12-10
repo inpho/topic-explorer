@@ -10,6 +10,14 @@ This CHANGELOG follows the conventions at [Keep a CHANGELOG](http://keepachangel
 
 ## Unreleased
 
+## [1.0b237] - 2026-12-09
+- Changed:
+  - Removed remaining Python 2 legacy idioms: redundant `(object)` base classes, old-style `super(C, self)` calls, no-op `u''` string prefixes, PEP 263 coding declarations (UTF-8 is the source default in Python 3), and a stale `execfile()` comment in the docs config. Shebangs now name `python3`.
+- Fixed:
+  - `lib/mmseg.py`: `Chunk.__str__` concatenated bytes onto str, raising `TypeError` on any call under Python 3; it now returns a plain string. Also removed an unused `sys.getfilesystemencoding()` call and the module's dead `#!/usr/bin/python` shebang.
+  - `extensions/sep.py`: used `HTMLParser().unescape()`, removed from the standard library in Python 3.9, so labeling SEP corpora always crashed; now uses `html.unescape`. Invalid regex escape sequences (`\/`, `\g<1>`, `\d`) are raw strings.
+  - `lib/hathitrust.py`: invalid escape sequence in `re.compile('\W')` (now a SyntaxWarning on Python 3.12+) and three `response.status is 200` identity comparisons that relied on Python 2 small-integer interning; now `==`.
+
 ## [1.0b236] - 2026-12-09
 - Changed:
   - Upgraded to `vsm>=1.0.0b3`, which requires the new dependency floors below and fixes its own NumPy 2 compatibility (including the `\g` SyntaxWarning in `corpusbuilders.util`).
@@ -20,10 +28,6 @@ This CHANGELOG follows the conventions at [Keep a CHANGELOG](http://keepachangel
   - Removed the dead `scipy.stats.itemfreq` fallback from `prep.get_item_counts`; `itemfreq` no longer exists on modern SciPy and `np.unique(..., return_counts=True)` always works.
   - Progress bars use the modern `max_value` keyword instead of the deprecated `maxval`.
   - Dropped the Python-2-era `from codecs import open` idiom in favor of the builtin `open()` (deprecated on Python 3.13+); text-mode call sites that relied on codecs' implicit encoding now pass `encoding='utf-8'` explicitly. The test suite runs warning-free.
-  - Removed remaining Python 2 legacy idioms: redundant `(object)` base classes, old-style `super(C, self)` calls, no-op `u''` string prefixes, PEP 263 coding declarations (UTF-8 is the source default in Python 3), and a stale `execfile()` comment in the docs config. Shebangs now name `python3`.
-  - `lib/mmseg.py`: `Chunk.__str__` concatenated bytes onto str, raising `TypeError` on any call under Python 3; it now returns a plain string. Also removed an unused `sys.getfilesystemencoding()` call and the module's dead `#!/usr/bin/python` shebang.
-  - `extensions/sep.py`: used `HTMLParser().unescape()`, removed from the standard library in Python 3.9, so labeling SEP corpora always crashed; now uses `html.unescape`. Invalid regex escape sequences (`\/`, `\g<1>`, `\d`) are raw strings.
-  - `lib/hathitrust.py`: invalid escape sequence in `re.compile('\W')` (now a SyntaxWarning on Python 3.12+) and three `response.status is 200` identity comparisons that relied on Python 2 small-integer interning; now `==`.
 
 ## [1.0b234] - 2026-12-06
 - Fixed:

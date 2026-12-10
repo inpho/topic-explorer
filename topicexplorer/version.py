@@ -16,7 +16,7 @@ class _VersionModule(types.ModuleType):
             # package is not installed (e.g. running from a source checkout).
             # Keep aligned with fallback_version in pyproject.toml; bump both
             # together when cutting a new release.
-            return "1.0b236"
+            return "1.0b237"
 
     @property
     def __pretty_version__(self):

@@ -125,4 +125,4 @@ version_scheme = "no-guess-dev"
 local_scheme = "dirty-tag"
 # Keep aligned with the fallback literal in topicexplorer/version.py; bump both
 # together when cutting a new release.
-fallback_version = "1.0b236"
+fallback_version = "1.0b237"
